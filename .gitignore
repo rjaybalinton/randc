@@ -8,5 +8,4 @@ coverage/
 .vscode/
 .idea/
 *.iml
-package-lock.json
-package.json
+

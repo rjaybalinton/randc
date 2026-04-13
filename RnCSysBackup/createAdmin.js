@@ -3,7 +3,7 @@ import bcrypt from "bcrypt";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-
+//fgfg
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const serviceAccountPath = path.join(__dirname, "models/rnccc-99392-firebase-adminsdk-fbsvc-be3f8a4972.json");
 const serviceAccount = JSON.parse(fs.readFileSync(serviceAccountPath, "utf8"));
@@ -27,7 +27,7 @@ async function createAdminAccount() {
     const snap = await usersCollection.where("email", "==", adminEmail).limit(1).get();
     
     if (!snap.empty) {
-      console.log("❌ Admin account with this email already exists!");
+      console.log("Admin account with this email already exists!");
       process.exit(1);
     }
 
