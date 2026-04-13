@@ -1,0 +1,56 @@
+query ListPublicRecipes @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it only returns public recipes.") {
+  recipes(where: {isPublic: {eq: true}}, orderBy: [{createdAt: DESC}]) {
+    id
+    title
+    description
+    cookTimeMinutes
+    prepTimeMinutes
+    servings
+    imageUrl
+    author {
+      displayName
+    }
+  }
+}
+
+query MyMealPlans @auth(level: USER, insecureReason: "This operation accesses user-specific meal plans.") {
+  mealPlans(where: {userId: {eq_expr: "auth.uid"}}, orderBy: [{startDate: ASC}]) {
+    id
+    name
+    startDate
+    endDate
+    description
+    mealPlanRecipes_on_mealPlan {
+      mealDate
+      mealType
+      recipe {
+        title
+      }
+    }
+  }
+}
+
+mutation CreateRecipe($title: String!, $instructions: String!, $prepTimeMinutes: Int!, $cookTimeMinutes: Int!, $isPublic: Boolean!, $description: String, $servings: Int, $imageUrl: String, $notes: String) @auth(level: USER) {
+  recipe_insert(data: {
+    authorId_expr: "auth.uid",
+    title: $title,
+    instructions: $instructions,
+    prepTimeMinutes: $prepTimeMinutes,
+    cookTimeMinutes: $cookTimeMinutes,
+    isPublic: $isPublic,
+    description: $description,
+    servings: $servings,
+    imageUrl: $imageUrl,
+    notes: $notes,
+    createdAt_expr: "request.time"
+  })
+}
+
+mutation AddRecipeToMealPlan($mealPlanId: UUID!, $recipeId: UUID!, $mealDate: Date!, $mealType: String!) @auth(level: USER) {
+  mealPlanRecipe_insert(data: {
+    mealPlanId: $mealPlanId,
+    recipeId: $recipeId,
+    mealDate: $mealDate,
+    mealType: $mealType
+  })
+}

@@ -1,0 +1,83 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "Seed data can be created by any logged-in user.") {
+  user1: user_insert(data: {
+    id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+    displayName: "Alice Smith",
+    createdAt: "2023-01-01T12:00:00Z",
+    email: "alice.smith@example.com",
+    photoUrl: "https://example.com/alice.jpg"
+  })
+  user2: user_insert(data: {
+    id: "b1cde001-1d2e-3f4a-5b6c-7d8e9f0a1b2c",
+    displayName: "Bob Johnson",
+    createdAt: "2023-01-02T13:00:00Z",
+    email: "bob.johnson@example.com",
+    photoUrl: "https://example.com/bob.jpg"
+  })
+  recipe1: recipe_insert(data: {
+    id: "c2d3e4f5-5g6h-7i8j-9k0l-1m2n3o4p5q6r",
+    author: { id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11" },
+    title: "Spaghetti Carbonara",
+    instructions: "Cook pasta. Fry pancetta. Whisk eggs, Pecorino, black pepper. Combine.",
+    createdAt: "2023-01-05T10:30:00Z",
+    prepTimeMinutes: 15,
+    cookTimeMinutes: 20,
+    isPublic: true,
+    description: "A classic Italian pasta dish.",
+    servings: 4,
+    imageUrl: "https://example.com/carbonara.jpg"
+  })
+  recipe2: recipe_insert(data: {
+    id: "d3e4f5g6-6h7i-8j9k-0l1m-2n3o4p5q6r7s",
+    author: { id: "b1cde001-1d2e-3f4a-5b6c-7d8e9f0a1b2c" },
+    title: "Chicken Stir-Fry",
+    instructions: "Cut chicken and vegetables. Stir-fry with sauce.",
+    createdAt: "2023-01-06T11:00:00Z",
+    prepTimeMinutes: 20,
+    cookTimeMinutes: 15,
+    isPublic: true,
+    description: "A quick and healthy weeknight meal.",
+    servings: 2,
+    imageUrl: "https://example.com/stirfry.jpg"
+  })
+  ingredient1: ingredient_insert(data: {
+    recipe: { id: "c2d3e4f5-5g6h-7i8j-9k0l-1m2n3o4p5q6r" },
+    name: "Spaghetti",
+    quantity: 200,
+    unit: "g"
+  })
+  ingredient2: ingredient_insert(data: {
+    recipe: { id: "c2d3e4f5-5g6h-7i8j-9k0l-1m2n3o4p5q6r" },
+    name: "Pancetta",
+    quantity: 100,
+    unit: "g"
+  })
+  ingredient3: ingredient_insert(data: {
+    recipe: { id: "d3e4f5g6-6h7i-8j9k-0l1m-2n3o4p5q6r7s" },
+    name: "Chicken Breast",
+    quantity: 300,
+    unit: "g"
+  })
+  mealPlan1: mealPlan_insert(data: {
+    id: "e4f5g6h7-7i8j-9k0l-1m2n-3o4p5q6r7s8t",
+    user: { id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11" },
+    name: "Weekly Meal Plan",
+    startDate: "2023-01-08",
+    endDate: "2023-01-14",
+    createdAt: "2023-01-07T18:00:00Z",
+    description: "A healthy and balanced meal plan for the week."
+  })
+  mealPlanRecipe1: mealPlanRecipe_insert(data: {
+    mealPlan: { id: "e4f5g6h7-7i8j-9k0l-1m2n-3o4p5q6r7s8t" },
+    recipe: { id: "c2d3e4f5-5g6h-7i8j-9k0l-1m2n3o4p5q6r" },
+    mealDate: "2023-01-08",
+    mealType: "Dinner"
+  })
+  review1: review_insert(data: {
+    id: "f5g6h7i8-8j9k-0l1m-2n3o-4p5q6r7s8t9u",
+    user: { id: "b1cde001-1d2e-3f4a-5b6c-7d8e9f0a1b2c" },
+    recipe: { id: "c2d3e4f5-5g6h-7i8j-9k0l-1m2n3o4p5q6r" },
+    rating: 5,
+    createdAt: "2023-01-09T14:00:00Z",
+    comment: "Absolutely delicious! A new family favorite."
+  })
+}
